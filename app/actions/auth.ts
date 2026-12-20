@@ -52,7 +52,24 @@ export async function signUpAction(formData: FormData) {
   });
 
   if (error) redirect("/signup?error=signup");
-  if (data.session) redirect("/auth/callback?welcome=1");
+
+  if (data.session && data.user) {
+    const slugBase = companyName.toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 48) || "company";
+    const { error: companyError } = await supabase.from("companies").insert({
+      name: companyName,
+      slug: `${slugBase}-${data.user.id.slice(0, 8)}`,
+      owner_user_id: data.user.id,
+      default_locale: "ar",
+    });
+    if (companyError) redirect("/signup?error=company-create");
+    redirect("/dashboard");
+  }
+
   redirect("/signup?success=confirm-email");
 }
 
