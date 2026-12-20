@@ -31,3 +31,19 @@ This repository contains the first PostgreSQL schema for AI-COMPANY. It is a cod
 ## Current status
 
 Schema draft is committed for review. It has not yet been executed against a Supabase project, and no migration or security test has been run against a live database.
+
+## Authentication foundation
+
+The application now includes sign-up, sign-in, sign-out, an email confirmation callback, and a middleware session check for dashboard routes.
+
+### Local configuration
+
+1. Copy `.env.example` to `.env.local`.
+2. Add the Supabase project URL and public anon/publishable key locally.
+3. Set `NEXT_PUBLIC_SITE_URL` to the exact origin used by the app.
+4. In Supabase Authentication URL Configuration, add the local and deployed callback URLs ending in `/auth/callback`.
+5. Enable email/password authentication and configure the email confirmation template to preserve the callback URL.
+
+The service-role key is not required by the browser and must never be placed in `NEXT_PUBLIC_*` variables or committed to GitHub.
+
+The first company is created for the authenticated account after successful confirmation. The database trigger adds the owner membership and seeds the ten employee profiles. The app does not create a company for an unconfirmed email.
