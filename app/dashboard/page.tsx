@@ -1,3 +1,5 @@
+import "./overview.css";
+
 import {
   Activity,
   ArrowDownLeft,
