@@ -73,8 +73,10 @@ create table if not exists public.employees (
   id uuid primary key default gen_random_uuid(),
   company_id uuid not null references public.companies(id) on delete cascade,
   employee_key text not null,
-  display_name text not null,
-  role_title text not null,
+  display_name_ar text not null,
+  display_name_en text not null,
+  role_title_ar text not null,
+  role_title_en text not null,
   instructions text not null default '',
   is_enabled boolean not null default true,
   created_at timestamptz not null default now(),
@@ -82,6 +84,37 @@ create table if not exists public.employees (
   unique (company_id, employee_key),
   unique (company_id, id)
 );
+
+
+create or replace function public.seed_company_employees()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.employees (
+    company_id, employee_key, display_name_ar, display_name_en,
+    role_title_ar, role_title_en
+  ) values
+    (new.id, 'market_analyst', 'محلل السوق', 'Market Analyst', 'محلل السوق', 'Market research'),
+    (new.id, 'marketing_manager', 'مدير التسويق', 'Marketing Manager', 'مدير التسويق', 'Marketing strategy'),
+    (new.id, 'ad_concept_specialist', 'خبير أفكار الإعلانات', 'Ad Concept Specialist', 'خبير أفكار الإعلانات', 'Creative concepts'),
+    (new.id, 'marketer', 'المسوّق', 'Marketer', 'المسوّق', 'Content and copywriting'),
+    (new.id, 'ad_implementation', 'مختص تنفيذ الإعلانات', 'Ad Implementation Specialist', 'مختص تنفيذ الإعلانات', 'Campaign implementation'),
+    (new.id, 'advertiser', 'المعلن', 'Advertiser', 'المعلن', 'Campaign operations'),
+    (new.id, 'accountant', 'المحاسب', 'Accountant', 'المحاسب', 'Finance and accounting'),
+    (new.id, 'sales_representative', 'مندوب المبيعات', 'Sales Representative', 'مندوب المبيعات', 'Sales'),
+    (new.id, 'customer_support', 'خدمة العملاء', 'Customer Support', 'خدمة العملاء', 'Customer support'),
+    (new.id, 'data_analyst', 'محلل البيانات', 'Data Analyst', 'محلل البيانات', 'Data analysis');
+  return new;
+end;
+$;
+
+drop trigger if exists companies_seed_employees on public.companies;
+create trigger companies_seed_employees
+after insert on public.companies
+for each row execute function public.seed_company_employees();
 
 create table if not exists public.tasks (
   id uuid primary key default gen_random_uuid(),
