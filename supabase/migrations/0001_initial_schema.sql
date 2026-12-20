@@ -100,7 +100,7 @@ create table if not exists public.tasks (
   updated_at timestamptz not null default now(),
   unique (company_id, id),
   foreign key (company_id, assigned_employee_id)
-    references public.employees(company_id, id) on delete set null
+    references public.employees(company_id, id) on delete restrict
 );
 
 create table if not exists public.task_dependencies (
@@ -140,7 +140,7 @@ create table if not exists public.decisions (
   evidence jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   decided_at timestamptz,
-  foreign key (company_id, related_task_id) references public.tasks(company_id, id) on delete set null
+  foreign key (company_id, related_task_id) references public.tasks(company_id, id) on delete restrict
 );
 
 create table if not exists public.company_memory (
