@@ -34,6 +34,10 @@ button { font: inherit; }
 .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); box-shadow:0 8px 30px rgba(57,120,232,.28); }
 .nav { display:flex; align-items:center; gap:24px; color:var(--muted); font-size:13px; }
 .nav a:hover { color:var(--text); }
+.nav-auth { display:flex; align-items:center; gap:9px; }
+.nav-login,.nav-signup { padding:9px 13px; border-radius:10px; font-size:12px; font-weight:700; }
+.nav-login { color:var(--muted); border:1px solid var(--border); }
+.nav-signup { color:#fff; background:var(--primary); border:1px solid var(--primary); }
 .lang { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:9px 13px; border-radius:10px; cursor:pointer; }
 .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:56px; padding:82px 0 66px; }
 .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border:1px solid rgba(57,120,232,.3); background:rgba(57,120,232,.1); border-radius:999px; color:#a9c8ff; font-size:12px; }
@@ -79,6 +83,9 @@ button { font: inherit; }
   .container { width:min(100% - 28px,1180px); }
   .topbar { height:66px; }
   .nav { display:none; }
+  .nav-auth { gap:6px; }
+  .nav-login,.nav-signup { padding:8px 9px; font-size:10px; }
+  .lang { display:none; }
   .hero { padding:46px 0 38px; }
   .hero h1 { font-size:39px; }
   .lead { font-size:14px; }
