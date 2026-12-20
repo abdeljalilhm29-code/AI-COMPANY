@@ -83,6 +83,9 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           <div className="breadcrumb"><span>مساحة العمل</span><b>/</b><strong>لوحة القيادة</strong></div>
           <div className="topbar-actions">
             <span className="demo-indicator"><i /> بيئة عرض تجريبية</span>
+            <form action={signOutAction}>
+              <button className="topbar-signout" type="submit">تسجيل الخروج</button>
+            </form>
             <button className="topbar-icon" aria-label="Notifications">♧</button>
             <button className="language-switch" type="button">AR <span>/</span> EN</button>
           </div>
