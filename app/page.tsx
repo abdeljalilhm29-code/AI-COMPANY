@@ -33,6 +33,10 @@ export default function HomePage() {
           <a href="#employees">الموظفون</a>
           <a href="#how">كيف تعمل</a>
         </nav>
+        <div className="nav-auth">
+          <a href="/login" className="nav-login">تسجيل الدخول</a>
+          <a href="/signup" className="nav-signup">ابدأ الآن</a>
+        </div>
         <button className="lang" type="button" aria-label="Language switcher preview">العربية / EN</button>
       </header>
 
