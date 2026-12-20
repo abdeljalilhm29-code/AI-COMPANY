@@ -12,6 +12,7 @@ import {
   FileText,
   FolderKanban,
   LayoutDashboard,
+  ImagePlus,
   Megaphone,
   Settings,
   Users,
@@ -22,6 +23,7 @@ import "./dashboard.css";
 const navigation = [
   { href: "/dashboard", label: "لوحة القيادة", en: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/brain", label: "العقل المركزي", en: "Central Brain", icon: BrainCircuit },
+  { href: "/dashboard/product-lab", label: "مختبر المنتجات", en: "Product Intelligence", icon: ImagePlus },
   { href: "/dashboard/employees", label: "الموظفون", en: "AI Employees", icon: Users },
   { href: "/dashboard/workflows", label: "سير العمل", en: "Workflows", icon: Workflow },
   { href: "/dashboard/tasks", label: "المهام", en: "Tasks", icon: FolderKanban },
