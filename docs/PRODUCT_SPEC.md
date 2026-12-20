@@ -167,3 +167,52 @@ All entities require stable IDs, timestamps, ownership, and appropriate company 
 
 ## 13. Definition of done
 A page is not complete merely because it renders. Acceptance requires working navigation, correct language direction, responsive behavior, real persisted data where applicable, server-enforced permissions, useful empty/error/loading states, and tests. Demo content must be clearly identified.
+
+## 14. Product-to-business intelligence (approved core capability)
+The owner can upload a product photo and ask AI-COMPANY to evaluate whether launching that product is commercially attractive. This is a first-class workflow, not a decorative image-upload feature.
+
+### Input
+- Product image upload from desktop or Android.
+- Optional product name, category, purchase cost, supplier quote, shipping/packaging cost, target country/city, and intended selling channel.
+- The system must clearly mark unknown inputs and ask only for information that materially affects the estimate.
+
+### Coordinated employee workflow
+1. Market Analyst identifies the product, comparable offers, local competitors, observed market prices, demand signals, customer segments, and available evidence.
+2. Data Analyst checks source quality, date, coverage, and uncertainty; separates observed facts from estimates.
+3. Marketing Manager defines positioning, target segments, offer, and go-to-market strategy.
+4. Ad Concept Specialist develops differentiated creative angles and test hypotheses.
+5. Marketer prepares product messaging, ad copy, and content briefs.
+6. Ad Implementation Specialist prepares campaign structure, tracking, and measurement requirements.
+7. Advertiser estimates and later monitors campaign performance; no campaign is published and no money is spent without owner approval and a verified integration.
+8. Sales Representative estimates sales funnel assumptions and prepares a sales approach.
+9. Customer Support prepares likely FAQs, objections, and support requirements.
+10. Accountant builds a transparent unit-economics model and separates actual costs from assumptions.
+11. Central Brain coordinates dependencies, shares relevant outputs between employees, checks contradictions, requests corrections, and consolidates one decision report.
+
+### Required market and financial report
+- Product identification and confidence level.
+- Comparable market listings and source links, with observed price, currency, location, and date where available.
+- Competitor map, positioning, strengths, weaknesses, and differentiation opportunities.
+- Customer segments, use cases, purchase motivations, objections, and demand evidence.
+- Cost breakdown: purchase, inbound shipping, packaging, fulfillment/delivery, payment fees, advertising, returns, and other applicable costs.
+- Recommended price range and explicit pricing assumptions.
+- Unit economics: gross margin, contribution margin, break-even point, and estimated net profit under conservative/base/optimistic scenarios.
+- Customer acquisition cost assumptions, conversion assumptions, sales volume scenarios, and sensitivity analysis.
+- Risks, missing data, validation plan, and a low-cost test recommendation.
+- Final recommendation: promising, not promising, or insufficient evidence; include confidence and reasons.
+
+### Decision integrity
+- Never guarantee that a product will be profitable.
+- Never label a product definitively profitable from an image alone.
+- Distinguish verified observations, third-party estimates, user-provided inputs, and model assumptions.
+- Cite source links and timestamps for market claims; disclose unavailable or stale sources.
+- Show formulas and allow the owner to edit assumptions.
+- If purchase cost, shipping, ad cost, or other key inputs are missing, show scenario ranges rather than fabricated exact profit.
+- Do not invent customers, competitor prices, sales volumes, or market demand.
+- The owner makes the final go/no-go decision.
+
+### 100% coordinated company operation
+All ten employees must operate through shared company-scoped task, context, and deliverable records coordinated by the Central Brain. The system must support task dependencies, shared evidence, handoffs, status updates, review and correction loops, and a consolidated final report. "100% connected" is an acceptance target to be proven by integration and end-to-end tests, not a marketing claim. Every task must have an owner, status, input references, output, and audit trail. Employees must not silently skip failed or blocked dependencies.
+
+### Product Lab page
+Add a dedicated Product Lab workspace with image upload, product details, analysis progress, source-backed market report, profitability scenarios, employee contributions, risks, and owner decision controls. Before AI and market-data providers are connected, the interface must clearly label itself as a preview and must not generate fake live results.
