@@ -19,6 +19,7 @@ import {
   Workflow,
 } from "lucide-react";
 import "./dashboard.css";
+import { signOutAction } from "@/app/actions/auth";
 
 const navigation = [
   { href: "/dashboard", label: "لوحة القيادة", en: "Dashboard", icon: LayoutDashboard },
@@ -69,8 +70,10 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           </div>
           <div className="profile-row">
             <div className="profile-avatar">م</div>
-            <div className="profile-copy"><strong>مالك الشركة</strong><small>Company Owner</small></div>
-            <Settings size={17} />
+            <div className="profile-copy"><strong>حساب الشركة</strong><small>Company workspace</small></div>
+            <form action={signOutAction}>
+              <button className="signout-button" type="submit" aria-label="تسجيل الخروج">خروج</button>
+            </form>
           </div>
         </div>
       </aside>
